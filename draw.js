@@ -35,7 +35,7 @@ function drawUI() {
 
     if (GameState.player) {
         const playerHp = (GameState.player.hp != null) ? GameState.player.hp : 100;
-        const playerMp = (GameState.player.mp != null) ? GameState.player.mp : 100;
+        //const playerMp = (GameState.player.mp != null) ? GameState.player.mp : 100;
 
         drawLabel("--- VITAL METRICS ---", marginX, OFFSET_HUD_Y + 200,
             { font: "bold 14px monospace", color: "#ffffff", align: "left", pixel: true });
@@ -63,19 +63,26 @@ function drawUI() {
         drawLabel(`${Math.floor(playerHp)} / 100`, marginX + barW / 2, hpBarY + barH / 2,
             { font: "bold 13px monospace", color: "#ffffff", align: "center", pixel: true });
 
-        drawLabel(`MANA POINT: ${Math.floor(playerMp)}/100`, marginX, OFFSET_HUD_Y + 300,
-            { font: "bold 14px monospace", color: "#3388ff", align: "left", pixel: true });
+        //drawLabel(`MANA POINT: ${Math.floor(playerMp)}/100`, marginX, OFFSET_HUD_Y + 300,
+        //    { font: "bold 14px monospace", color: "#3388ff", align: "left", pixel: true });
 
-        drawLabel(`MAP DISCOVERED: ${GameState.player.hasMap ? "YES" : "NO"}`, marginX, OFFSET_HUD_Y + 330,
+         drawLabel("MAP:", marginX, OFFSET_HUD_Y + 305,
             { font: "bold 14px monospace", color: "#ffff00", align: "left", pixel: true });
+        if (GameState.player.hasMap && Assets && Assets.images && Assets.images.sprites) {
+            drawSpriteCentered(Assets.images.sprites, "Crayons", marginX + 85, OFFSET_HUD_Y + 305, 48, 48);
+        } else {
+            drawLabel("NONE", marginX + 65, OFFSET_HUD_Y + 305, dimOpts);
+        }
 
         // --- INVENTORY ICONS (PHASE-SPECIFIC: KEY IN PHASE 2, WAND IN PHASE 3) ---
         if (GameState.phase === PHASE.STATE_PUZZLE || GameState.phase === PHASE.BOSS) {
-            drawLabel("--- INVENTORY ---", marginX, OFFSET_HUD_Y + 375,
+            drawLabel("--- INVENTORY ---", marginX, OFFSET_HUD_Y + 360,
                 { font: "bold 14px monospace", color: "#ffffff", align: "left", pixel: true });
 
             const iconSize = 48;
-            const iconCenterY = OFFSET_HUD_Y + 420;
+            const iconCenterY = OFFSET_HUD_Y + 405;
+
+
 
             // Held Key Sprite (Phase 2 only)
             if (GameState.phase === PHASE.STATE_PUZZLE) {
