@@ -43,11 +43,11 @@ function drawUI() {
 
         drawLabel("--- VITAL METRICS ---", marginX, OFFSET_HUD_Y + 200,
             { font: "bold 14px monospace", color: "#ffffff", align: "left", pixel: true });
-
+        /*
         drawLabel(`COLOR STATE: [State ${GameState.player.state}]`, marginX, OFFSET_HUD_Y + 230,
             { font: "bold 14px monospace", pixel: true, align: "left",
               color: GameState.player.state === 1 ? "#0088ff" : GameState.player.state === 2 ? "#ff4444" : "#ffffff" });
-
+        */
         // --- HEALTH BAR + WHITE TEXT INSIDE ---
         const barW = HUD_WIDTH - 48;
         const barH = 24;
