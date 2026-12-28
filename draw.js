@@ -22,16 +22,20 @@ function drawUI() {
         lineWidth: 3
     });
 
-    const hostCrown = (GameState.player && GameState.player.isHost)
-        ? ` ${String.fromCodePoint(0x0001F451)}` : "";
-
-    drawLabel(`PHASE INDICATOR: ${GameState.phase}${hostCrown}`, marginX, OFFSET_HUD_Y + 40,
+    drawLabel(`PHASE INDICATOR: ${GameState.phase}`, marginX, OFFSET_HUD_Y + 40,
         { font: "bold 16px monospace", color: "#00ff00", align: "left", pixel: true });
 
+    if (GameState.player && GameState.player.isHost) {
+        const crown = String.fromCodePoint(0x0001F451);
+        drawLabel(`${crown} ROLE: HOST ${crown}`, marginX, OFFSET_HUD_Y + 65,
+            { font: "bold 14px monospace", color: "#ffd700", align: "left", pixel: true });
+    }
+
     const dimOpts = { font: "14px monospace", color: "#cccccc", align: "left", pixel: true };
-    drawLabel(`Active Node: ${GameState.currentRoomIndex}`, marginX, OFFSET_HUD_Y + 80, dimOpts);
-    drawLabel(`Engine Clock: ${Math.floor(gameTime)}s`, marginX, OFFSET_HUD_Y + 110, dimOpts);
-    drawLabel(`Frame Rate: ${fps}`, marginX, OFFSET_HUD_Y + 140, dimOpts);
+    drawLabel(`Active Node: ${GameState.currentRoomIndex}`, marginX, OFFSET_HUD_Y + 95, dimOpts);
+    drawLabel(`Engine Clock: ${Math.floor(gameTime)}s`, marginX, OFFSET_HUD_Y + 125, dimOpts);
+    drawLabel(`Frame Rate: ${fps}`, marginX, OFFSET_HUD_Y + 155, dimOpts);
+
 
     if (GameState.player) {
         const playerHp = (GameState.player.hp != null) ? GameState.player.hp : 100;
