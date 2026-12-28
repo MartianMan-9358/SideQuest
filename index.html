@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SideQuest Multiplayer v2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas" width="1600" height="900"></canvas>
+    </div>
+
+
+<!-- FIREBASE SDK (Must load first!) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<!-- Optional: Firebase Auth (if I want authentication later) -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    
+<!-- ==================== CORE UTILITIES ==================== -->
+    <script src="globals.js"></script>
+    <script src="math.js"></script>
+    <script src="utils_Gen.js"></script>
+    <script src="utils_Draw.js"></script>
+
+    <!-- ==================== ASSETS & GRAPHICS ==================== -->
+    <script src="HTMLObjs.js"></script>
+    <script src="soundFX.js"></script>
+    <script src="graphics.js"></script>
+    <script src="draw.js"></script>
+
+    <!-- ==================== GAME MECHANICS ==================== -->
+    <script src="nodes.js"></script>
+    <script src="pathfinder.js"></script>
+    <script src="roomObj.js"></script>
+    <script src="itemObjs.js"></script>
+    <script src="actor.js"></script>    
+    <script src="npcObjs.js"></script>  <!--(SHD) may need to move npcObjs.js to another location -->
+    <script src="npcMinion.js"></script>
+    <script src="npcBlueKnight.js"></script>
+    <script src="bbegShield.js"></script>
+    <script src="npcBBEG.js"></script>
+    <script src="playerObj.js"></script>
+    <script src="worldbuilder.js"></script>
+
+    <!-- ==================== PHYSICS & COLLISION ==================== -->
+    <script src="collision.js"></script>
+    <script src="physics.js"></script>
+
+    <!-- ==================== INPUT & LOBBY ==================== -->
+    <script src="input.js"></script>
+    <script src="lobby.js"></script>
+
+    <!-- ==================== ENGINE & PHASES ==================== -->
+    <script src="engine.js"></script>
+    <script src="phaseManager.js"></script>
+    <script src="endGallery.js"></script>
+
+    <!-- ==================== NETWORK LAYER ==================== -->
+    <!--<script src="network.js"></script> -->
+    <script src="net00_core.js"></script>
+    <script src="net01_lobby.js"></script>
+    <script src="net02_sync.js"></script>
+    <script src="net03_NPC.js"></script>
+
+
+    <!-- ==================== DEBUG & ENTRY POINT ==================== -->
+    <script src="zDebug_auto.js"></script>
+    <script src="zDebug.js"></script>
+    <script src="main.js"></script>
+
+
+</body>
+</html>
