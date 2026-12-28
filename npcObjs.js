@@ -589,9 +589,11 @@ class Crimic extends NPC {
         this.drop = dropObject || null;
         this.repathTimer = 0;
         this.hop = null;
+        this.isLunging = false;
     }
 
     update(dt, roomObj) {
+
         if (this.aiState === 'dead') return;
         this.tickTimers(dt);
 
@@ -612,11 +614,11 @@ class Crimic extends NPC {
         this.checkContact(roomObj);
     }
 
-
     wake() {
         if (this.aiState !== 'idle') return;
         this.transitionTo('awake');
         this.repathTimer = 0;
+        this.isLunging = true;
         triggerAudioFx('crimicAwake', 0.45, this.roomId);
     }
 
@@ -627,17 +629,20 @@ class Crimic extends NPC {
         }
     }
 
-
     beginHop(roomObj) {
         if (this.hop) return;
+        const lunging = !!this.isLunging;
         const pc = this.findNearestPC(roomObj);
         if (!pc) {
+            this.isLunging = false;
             const wander = this.pickRandomOpenNeighbor(roomObj);
             if (wander) {
                 const target = getTileCenterPx(wander.tx, wander.ty);
                 this.hop = {
                     phase: 'anticipation',
                     t: 0,
+                    anticipationDur: CRIMIC.HOP_ANTICIPATION_SECONDS,
+                    moveDur: CRIMIC.HOP_DURATION_SECONDS,
                     fromX: this.x, fromY: this.y,
                     toX: target.x, toY: target.y,
                     toTx: wander.tx, toTy: wander.ty
@@ -646,10 +651,12 @@ class Crimic extends NPC {
             return;
         }
 
-
         const targetTx = pxToTx(pc.x);
         const targetTy = pyToTy(pc.y);
-        if (this.tx === targetTx && this.ty === targetTy) return;
+        if (this.tx === targetTx && this.ty === targetTy) {
+            this.isLunging = false;
+            return;
+        }
 
         let best = null;
 
@@ -658,6 +665,15 @@ class Crimic extends NPC {
             const path = findTilePath(roomObj, this.tx, this.ty, targetTx, targetTy, this);
             if (path && path.length > 0) {
                 best = path[0];
+                // On wake lunge, leap 2 tiles if the second step is open and has a clear lane
+                if (lunging && path.length > 1) {
+                    const step2 = path[1];
+                    const step2Center = getTileCenterPx(step2.tx, step2.ty);
+                    if (isNpcTileOpen(roomObj, step2.tx, step2.ty, this) &&
+                        this.isPixelGlideClear(roomObj, this.x, this.y, step2Center.x, step2Center.y)) {
+                        best = step2;
+                    }
+                }
             }
         }
 
@@ -677,6 +693,7 @@ class Crimic extends NPC {
             }
 
             if (!best || bestScore >= curDistSq) {
+                this.isLunging = false;
                 this.repathTimer = CRIMIC.REPATH_SECONDS;
                 return;
             }
@@ -686,11 +703,13 @@ class Crimic extends NPC {
         this.hop = {
             phase: 'anticipation',
             t: 0,
+            anticipationDur: lunging ? CRIMIC.LUNGE_ANTICIPATION_SECONDS : CRIMIC.HOP_ANTICIPATION_SECONDS,
+            moveDur: lunging ? CRIMIC.LUNGE_DURATION_SECONDS : CRIMIC.HOP_DURATION_SECONDS,
             fromX: this.x, fromY: this.y,
             toX: target.x, toY: target.y,
             toTx: best.tx, toTy: best.ty
         };
-        
+        this.isLunging = false;
     }
 
     advanceHop(dt) {
@@ -699,14 +718,14 @@ class Crimic extends NPC {
 
         if (hop.phase === 'anticipation') {
             hop.t += dt;
-            if (hop.t >= CRIMIC.HOP_ANTICIPATION_SECONDS) {
+            if (hop.t >= hop.anticipationDur) {
                 hop.phase = 'move';
                 hop.t = 0;
             }
             return;
         }
 
-        hop.t = Math.min(1, hop.t + dt / CRIMIC.HOP_DURATION_SECONDS);
+        hop.t = Math.min(1, hop.t + dt / hop.moveDur);
         const eased = hop.t * hop.t * (3 - 2 * hop.t);
         this.x = lerp(hop.fromX, hop.toX, eased);
         this.y = lerp(hop.fromY, hop.toY, eased);
@@ -723,8 +742,8 @@ class Crimic extends NPC {
             this.aiState = 'awake';
             this.repathTimer = 0;
         }
-
     }
+
 
     onProjectileHit(proj, canDealDamage) {
         if (this.aiState === 'dead') return { consumed: false };
@@ -761,10 +780,11 @@ class Crimic extends NPC {
             fy: this.ty,
             toTx: this.hop.toTx,
             toTy: this.hop.toTy,
-            durationMs: Math.round((CRIMIC.HOP_ANTICIPATION_SECONDS + CRIMIC.HOP_DURATION_SECONDS) * 1000),
-            windupMs: Math.round(CRIMIC.HOP_ANTICIPATION_SECONDS * 1000)
+            durationMs: Math.round((this.hop.anticipationDur + this.hop.moveDur) * 1000),
+            windupMs: Math.round(this.hop.anticipationDur * 1000)
         };
     }
+
 
     getReservedTile() {
         return this.hop ? { tx: this.hop.toTx, ty: this.hop.toTy } : null;

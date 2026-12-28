@@ -530,7 +530,9 @@ const BLUE_KNIGHT = {
 const CRIMIC = {
     HOP_DURATION_SECONDS: 0.55,
     HOP_ANTICIPATION_SECONDS: 0.15,  // wind-up beat before the lurch
-    REPATH_SECONDS: 0.4,
+    LUNGE_DURATION_SECONDS: 0.34,    // brisk 2-tile ambush leap (~375 px/s, slower than PC)
+    LUNGE_ANTICIPATION_SECONDS: 0.22,// ~1/4s audio + crouch telegraph so PC can react
+    REPATH_SECONDS: 0.40,
     CRIMICS_PER_ROOM: 2,
     EXCLUSION_CHEBYSHEV_TILES: 2     // keep clear of switch wall zones
 };
