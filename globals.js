@@ -360,7 +360,7 @@ const NPC_CONFIG = {
         deathColor: '#ff8833',
 
         // Universal FSM perception/combat
-        aggroRadius: 0.95 * TILE_SIZE, // matches legacy WAKE_RADIUS (~60.8px) for Phase 1 parity
+        aggroRadius: 2.00 * TILE_SIZE, // matches legacy WAKE_RADIUS (~60.8px) for Phase 1 parity
         leashRadius: 480,
         attackRange: 28,
         attackCooldownSec: 1.0
