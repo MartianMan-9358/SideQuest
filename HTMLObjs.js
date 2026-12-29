@@ -41,6 +41,7 @@ const Assets = {
         booAppear: 'rlaunch_revrs.mp3',
         swoosh: 'swish-10_modified.mp3',
         bbegDeath: 'space_creature_death00.mp3',
+        bbegAbsorb:'nomnomnom_SHD2.mp3',
         CrystalCavern: 'Crystal_Cavern.ogg'
         
     },

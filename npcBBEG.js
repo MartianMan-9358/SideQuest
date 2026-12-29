@@ -246,10 +246,10 @@ class BBEG extends NPC {
     // ---- Projectile body hits: requires Magic Wand ('starRadiant' / 'starTrail') ----
     onProjectileHit(proj, canDealDamage) {
         if (this.aiState === 'dead' || !this.active) return { consumed: false };
-
+    
         const isWandShot = (proj.variantKey === 'starRadiant' || proj.variantKey === 'starTrail');
         if (!isWandShot) {
-            triggerAudioFx('menuSelect2', 0.35, this.roomId);
+            triggerAudioFx('bbegAbsorb', null, this.roomId);
             return { consumed: true }; // Blocked: Magic Wand required to damage BBEG
         }
 

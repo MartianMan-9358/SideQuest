@@ -31,7 +31,8 @@ const SOUND_VOLUMES = {
     shield:      0.075,
     booAppear:   0.5,
     swoosh:      0.55,
-    bbegDeath:   0.7
+    bbegDeath:   0.7,
+    bbegAbsorb:  0.45
 };
 
 function triggerAudioFx(soundKey, volume = null, roomId = null) {
